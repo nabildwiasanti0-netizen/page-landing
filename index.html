@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carica Elang - Manisnya Dieng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --soft-green: #DFFFD6;
+            --mid-green: #A8E6CF;
+            --soft-yellow: #FEF9D9;
+            --soft-red: #FFD1D1;
+            --dark-text: #4A4A4A;
+            --accent-green: #68B984;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--soft-yellow);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-text);
+            margin-left: 20px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-green);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 80px 5%;
+            text-align: center;
+            background: linear-gradient(180deg, white 0%, var(--soft-green) 100%);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #666;
+        }
+
+        /* --- Menu Section --- */
+        .menu-section {
+            padding: 60px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            display: inline-block;
+            border-bottom: 4px solid var(--soft-red);
+            padding-bottom: 5px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background-color: var(--soft-green);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .price-tag {
+            background-color: var(--soft-red);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        /* --- Contact Section --- */
+        .contact-section {
+            padding: 60px 5%;
+            background-color: white;
+            text-align: center;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-wa {
+            background-color: #25D366;
+            color: white;
+        }
+
+        .btn-wa:hover {
+            background-color: #1eb957;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-ig {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+        }
+
+        .btn-ig:hover {
+            opacity: 0.9;
+            box-shadow: 0 5px 15px rgba(220, 39, 67, 0.4);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--soft-green);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            header { flex-direction: column; gap: 15px; }
+            nav a { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Carica Elang</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Carica Elang</h1>
+        <p>Manisan khas Dieng yang segar, manis, dan diproses secara higienis untuk menjaga kualitas rasa terbaik.</p>
+        <a href="#menu" style="text-decoration: none; background: var(--accent-green); color: white; padding: 10px 25px; border-radius: 50px; font-weight: 600;">Lihat Produk</a>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <div class="section-title">
+            <h2>Menu Spesial Kami</h2>
+        </div>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1610832958506-ee5633619199?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Carica Isi 6" class="product-image">
+                <div class="product-info">
+                    <h3>Carica Elang Isi 6</h3>
+                    <p style="margin-bottom: 15px; font-size: 0.9rem;">Kemasan praktis untuk oleh-oleh keluarga kecil.</p>
+                    <div class="price-tag">Best Seller</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1528825831135-33b1b7a09dec?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Carica Isi 12" class="product-image">
+                <div class="product-info">
+                    <h3>Carica Elang Isi 12</h3>
+                    <p style="margin-bottom: 15px; font-size: 0.9rem;">Porsi lebih banyak, lebih puas dinikmati bersama.</p>
+                    <div class="price-tag">Hemat</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1595122245592-45453833e4d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Carica Cup Mini" class="product-image">
+                <div class="product-info">
+                    <h3>Carica Elang Isi 10 Cup Mini</h3>
+                    <p style="margin-bottom: 15px; font-size: 0.9rem;">Ukuran cup mini yang pas untuk sekali makan.</p>
+                    <div class="price-tag">Terfavorit</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="kontak">
+        <div class="section-title">
+            <h2>Hubungi Kami</h2>
+            <p style="margin-top: 10px;">Pesan sekarang untuk merasakan kesegaran Carica Elang langsung di rumah Anda.</p>
+        </div>
+
+        <div class="contact-buttons">
+            <a href="https://wa.me/6287773134516" class="btn btn-wa" target="_blank">
+                <i class="fab fa-whatsapp"></i> WhatsApp Kami
+            </a>
+            <a href="https://instagram.com/carica_elang" class="btn btn-ig" target="_blank">
+                <i class="fab fa-instagram"></i> Instagram @carica_elang
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 <strong>Carica Elang</strong>. Dibuat dengan cinta dari Dieng.</p>
+    </footer>
+
+</body>
+</html>
